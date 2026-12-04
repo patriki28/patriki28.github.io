@@ -352,6 +352,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .faq details[open]::details-content{block-size:auto}
 }
 
+/* LANYARD: the ID badge hangs from a strap and can be grabbed, dragged and thrown */
+.hero{overflow-x:clip}
+.lanyard{position:relative;z-index:3;width:100%;max-width:380px;justify-self:end}
+.lanyard .badge{max-width:none;justify-self:auto;transform-origin:50% 10px;will-change:transform}
+.lanyard.phys .badge{animation:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.lanyard.phys .badge img{pointer-events:none;-webkit-user-drag:none}
+.lanyard.dragging .badge{cursor:grabbing}
+.strap{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.strap .band{fill:none;stroke:#e6e6e6;stroke-width:18;stroke-linecap:butt;stroke-linejoin:round}
+.strapText{font:700 9px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;fill:#000;dominant-baseline:central}
+.clasp{fill:#9a9a9a;stroke:#000;stroke-width:1.5}
+@media(max-width:860px){.lanyard{order:-1;justify-self:center;max-width:270px;margin-top:24px}}
+@media(pointer:coarse){.lanyard.phys .badge{touch-action:pan-y}}
 /* LIGHT / DARK SWITCH */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .theming,.theming *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
@@ -400,6 +413,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
           <a href="https://www.linkedin.com/in/patrick-diesta-2a25053b1/">LinkedIn</a>
         </div>
       </div>
+      <div class="lanyard" id="lanyard">
+      <svg class="strap" aria-hidden="true"><defs><path id="strapPath" d=""/></defs><use href="#strapPath" class="band"/><text class="strapText"><textPath href="#strapPath" startOffset="6">PATRICK DIESTA • REAL ESTATE VA • PATRICK DIESTA • REAL ESTATE VA • PATRICK DIESTA • REAL ESTATE VA • PATRICK DIESTA •</textPath></text><rect class="clasp" width="26" height="12" rx="3"/></svg>
       <aside class="badge" aria-label="Patrick's ID badge">
         <div class="hole" aria-hidden="true"></div>
         <div class="photo"><img src="patrick.webp" alt="Patrick Diesta, Real Estate Virtual Assistant, in his graduation toga" width="491" height="427" fetchpriority="high"></div>
@@ -416,6 +431,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
           <dt>Open to</dt><dd>Part-time, full-time, contract</dd>
         </dl>
       </aside>
+      </div>
     </div>
 
     <div class="board" aria-label="Illustration of a typical day of VA work">
@@ -651,6 +667,91 @@ btn.addEventListener('click',()=>{
 });
 mq.addEventListener('change',paint);
 paint();
+}
+</script>
+<script>
+{
+const box=document.getElementById('lanyard');
+if(box){
+const card=box.querySelector('.badge'), path=document.getElementById('strapPath'), clasp=box.querySelector('.clasp'), hero=box.closest('.hero');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=8, PIN_Y=10;
+let P=[], Q=[], seg=0, anchor={x:0,y:0}, rest={x:0,y:0}, th=0, om=0, ry=0, rx=0, drag=null, raf=0, idle=0;
+const measure=()=>{
+  const b=box.getBoundingClientRect(), h=hero.getBoundingClientRect();
+  rest={x:b.width/2,y:PIN_Y};
+  anchor={x:rest.x,y:-(b.top-h.top)};
+  seg=(rest.y-anchor.y)/N;
+};
+const init=(drop)=>{
+  measure(); P=[];Q=[];
+  for(let i=0;i<=N;i++){
+    const k=i/N;
+    const p=drop?{x:anchor.x+k*120,y:anchor.y+k*seg*N*0.25}:{x:anchor.x,y:anchor.y+i*seg};
+    P.push(p);Q.push({x:p.x,y:p.y});
+  }
+};
+const draw=()=>{
+  let d='M'+P[0].x.toFixed(1)+' '+P[0].y.toFixed(1);
+  for(let i=1;i<N;i++){const mx=(P[i].x+P[i+1].x)/2,my=(P[i].y+P[i+1].y)/2;d+=' Q'+P[i].x.toFixed(1)+' '+P[i].y.toFixed(1)+' '+mx.toFixed(1)+' '+my.toFixed(1);}
+  d+=' L'+P[N].x.toFixed(1)+' '+P[N].y.toFixed(1);
+  path.setAttribute('d',d);
+  const e=P[N];
+  clasp.setAttribute('transform','translate('+e.x.toFixed(1)+' '+e.y.toFixed(1)+') rotate('+(th*57.3).toFixed(2)+') translate(-13 -9)');
+  card.style.transform='translate('+(e.x-rest.x).toFixed(1)+'px,'+(e.y-rest.y).toFixed(1)+'px) perspective(900px) rotate('+(th*57.3).toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';
+};
+const step=()=>{
+  const g=0.62, damp=0.975, last=N;
+  for(let i=1;i<=N;i++){
+    if(i===last&&drag) continue;
+    const p=P[i],q=Q[i],vx=(p.x-q.x)*damp,vy=(p.y-q.y)*damp;
+    q.x=p.x;q.y=p.y;p.x+=vx;p.y+=vy+g;
+  }
+  if(drag){
+    const t={x:drag.x,y:drag.y},dx=t.x-anchor.x,dy=t.y-anchor.y,dl=Math.hypot(dx,dy),max=seg*N*1.12;
+    if(dl>max){t.x=anchor.x+dx/dl*max;t.y=anchor.y+dy/dl*max;}
+    Q[last].x=P[last].x;Q[last].y=P[last].y;P[last].x=t.x;P[last].y=t.y;
+  }
+  for(let it=0;it<40;it++){
+    P[0].x=anchor.x;P[0].y=anchor.y;
+    for(let i=0;i<N;i++){
+      const a=P[i],b=P[i+1],dx=b.x-a.x,dy=b.y-a.y,dl=Math.hypot(dx,dy)||0.001,diff=(dl-seg)/dl;
+      const wa=i===0?0:1, wb=i+1===last?(drag?0:0.35):1, w=wa+wb; if(!w) continue;
+      a.x+=dx*diff*wa/w;a.y+=dy*diff*wa/w;b.x-=dx*diff*wb/w;b.y-=dy*diff*wb/w;
+    }
+  }
+  const u={x:P[last-3].x-P[last].x,y:P[last-3].y-P[last].y};
+  let target=Math.atan2(u.x,-u.y);
+  while(target-th>Math.PI)target-=2*Math.PI; while(target-th<-Math.PI)target+=2*Math.PI;
+  om+=(110*(target-th)-14*om)/60; th+=om/60;
+  const vx=P[last].x-Q[last].x, vy=P[last].y-Q[last].y;
+  ry+=(Math.max(-38,Math.min(38,vx*2.2))-ry)*0.12;
+  rx+=(Math.max(-16,Math.min(16,-vy*1.2))-rx)*0.12;
+  return Math.abs(vx)+Math.abs(vy)+Math.abs(om)*20+Math.abs(ry)*0.1;
+};
+const loop=()=>{
+  const e=step(); draw();
+  idle=(!drag&&e<0.02)?idle+1:0;
+  raf=idle>40?0:requestAnimationFrame(loop);
+};
+const wake=()=>{idle=0;if(!raf)raf=requestAnimationFrame(loop);};
+if(calm){ init(false); draw(); addEventListener('resize',()=>{init(false);draw();}); }
+else{
+  box.classList.add('phys');
+  init(true); draw();
+  setTimeout(wake,250);
+  const local=e=>{const b=box.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top};};
+  card.addEventListener('pointerdown',e=>{
+    if(e.button>0) return;
+    const m=local(e); drag={ox:m.x-P[N].x,oy:m.y-P[N].y,x:P[N].x,y:P[N].y};
+    box.classList.add('dragging'); card.setPointerCapture(e.pointerId); wake(); e.preventDefault();
+  });
+  card.addEventListener('pointermove',e=>{ if(!drag) return; const m=local(e); drag.x=m.x-drag.ox; drag.y=m.y-drag.oy; });
+  const up=()=>{ if(!drag) return; drag=null; box.classList.remove('dragging'); wake(); };
+  card.addEventListener('pointerup',up); card.addEventListener('pointercancel',up); card.addEventListener('lostpointercapture',up);
+  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{init(false);draw();wake();},120);});
+}
+}
 }
 </script>
 </body>
