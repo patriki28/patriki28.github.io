@@ -11,7 +11,7 @@
 <meta name="author" content="Patrick Diesta">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://patriki28.github.io/">
-<meta name="theme-color" content="#14382a">
+<meta name="theme-color" content="#000000">
 
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Patrick Diesta">
@@ -317,6 +317,41 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 @media(max-width:980px){.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.board .panel:last-child{grid-column:1/-1}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.step:nth-child(3){padding-left:0;border-left:0}}
 @media(max-width:760px){.hero .top,.head,.exp,.cgrid{grid-template-columns:minmax(0,1fr)}.services{grid-template-columns:minmax(0,1fr)}.svc,.svc:not(:nth-child(3n+1)){padding:22px 0;border-left:0}}
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.tgrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step,.step+.step{padding:0;border-left:0}.ai{grid-template-columns:minmax(0,1fr)}.crow{grid-template-columns:minmax(0,1fr) auto}.crow span{grid-column:1/-1}.links a{padding:8px 9px;font-size:14px}.panel{box-shadow:4px 4px 0 var(--shadow)}}
+
+/* MONO THEME: black, white and gray, like a printed property listing sheet */
+:root{--bg:light-dark(#ffffff,#000000);--ink:light-dark(#000000,#ffffff);--mute:light-dark(#575757,#a8a8a8);--line:light-dark(#e3e3e3,#262626);--mint:light-dark(#000000,#141414);--mintInk:#ffffff;--card:light-dark(#ffffff,#0d0d0d);--soft:light-dark(#f2f2f2,#1c1c1c);--leaf:light-dark(#d6d6d6,#2b2b2b);--tassel:light-dark(#6b6b6b,#9a9a9a);--shadow:light-dark(#5e5e5e,#2f2f2f);interpolate-size:allow-keywords}
+.mark{background:#ffffff;color:#000000;border-color:#ffffff}
+.photo img{filter:grayscale(1) contrast(1.06)}
+.t-urgent{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.t-client{background:var(--soft);color:var(--ink)}
+.s1{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.s2{background:var(--soft);color:var(--ink)}
+.live::before{background:currentColor;box-shadow:none}
+.btn:focus-visible,.links a:focus-visible,.copy:focus-visible,.faq summary:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.st{display:inline-block}
+.svc svg{color:var(--mintInk)}
+@media(prefers-reduced-motion:no-preference){
+.pitch h1{animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
+.pitch .lede{animation:rise .9s .15s cubic-bezier(.2,.7,.1,1) both}
+.pitch .cta,.pitch .profiles{animation:rise .9s .3s cubic-bezier(.2,.7,.1,1) both}
+.board .panel{animation:rise .8s .55s cubic-bezier(.2,.7,.1,1) both}
+.board .panel:nth-child(2){animation-delay:.68s}
+.board .panel:nth-child(3){animation-delay:.81s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.badge{transform-origin:50% -60px;animation:swing 2s .25s cubic-bezier(.3,.6,.3,1) both}
+@keyframes swing{0%{opacity:0;transform:translateY(-80px) rotate(-14deg)}28%{opacity:1;transform:translateY(0) rotate(9deg)}48%{transform:rotate(-4deg)}66%{transform:rotate(3.2deg)}82%{transform:rotate(.9deg)}100%{transform:rotate(1.5deg)}}
+@media(max-width:860px){.badge{animation-name:swingm}@keyframes swingm{0%{opacity:0;transform:translateY(-60px) rotate(-10deg)}30%{opacity:1;transform:translateY(0) rotate(6deg)}55%{transform:rotate(-3deg)}78%{transform:rotate(1.2deg)}100%{transform:none}}}
+.live::before{animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 45%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+.st.flip{animation:flip .45s cubic-bezier(.2,.7,.1,1)}
+@keyframes flip{from{transform:rotateX(90deg);opacity:.2}to{transform:none;opacity:1}}
+.links a{background-image:linear-gradient(currentColor,currentColor);background-size:0 1.5px;background-repeat:no-repeat;background-position:12px calc(100% - 6px);transition:background-size .3s ease}
+.links a:hover{background-size:calc(100% - 24px) 1.5px}
+.btn{transition:transform .15s ease,background-color .2s ease}
+.btn:active{transform:scale(.97)}
+.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+.faq details[open]::details-content{block-size:auto}
+}
 </style>
 </head>
 <body>
@@ -539,7 +574,7 @@ const svcs=[
 ];
 document.getElementById('svcs').innerHTML=svcs.map(s=>`<article class="svc">${icon(s[1])}<h3>${s[0]}</h3><p>${s[2]}</p><ul>${s[3].map(i=>`<li>${i}</li>`).join('')}</ul></article>`).join('');
 const tg=[
-  ["Admin & office",["Google Workspace","Gmail","Google Calendar","Google Docs","Microsoft Office","Microsoft Excel","Word","Outlook"],["Google Workspace","Microsoft Excel"]],
+  ["Admin & office",["Google Workspace","Gmail","Google Calendar","Google Docs","Microsoft Office","Microsoft Excel","Word","Outlook","ClickUp","Calendly"],["Google Workspace","Microsoft Excel"]],
   ["CRM & data",["Zoho CRM","Google Sheets","Excel","Data entry","Data cleanup"],["Zoho CRM"]],
   ["Communication",["Email support","Chat support","Zoom","Google Meet","Written English"],["Chat support"]],
   ["AI & tech",["ChatGPT","Claude","Gemini","BS IT background","Fast learner on new tools"],["ChatGPT","Claude","Gemini"]]
@@ -559,6 +594,26 @@ for(const b of document.querySelectorAll('.copy')){
     catch(e){b.textContent='Select it';}
     setTimeout(()=>{b.textContent='Copy';},1600);
   });
+}
+}
+</script>
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm){
+  const steps=[[2,'In progress','Done','s1'],[3,'Queued','In progress','s2'],[4,'Queued','In progress','s2']];
+  steps.forEach((st,i)=>setTimeout(()=>{
+    const row=document.querySelectorAll('#trk tr')[st[0]]; if(!row) return;
+    const b=row.querySelector('.st'); if(!b||b.textContent!==st[1]) return;
+    b.textContent=st[2]; b.className='st '+st[3]+' flip';
+  },2200+i*700));
+  const big=document.querySelector('.speed .big strong');
+  if(big&&'IntersectionObserver' in window){
+    const obs=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; obs.disconnect();
+      const t0=performance.now(); const tick=t=>{const k=Math.min(1,(t-t0)/900); big.textContent=Math.round(60*(1-Math.pow(1-k,3)))+(k===1?'+':''); if(k<1) requestAnimationFrame(tick);}; requestAnimationFrame(tick);
+    },{threshold:.6});
+    obs.observe(big);
+  }
 }
 }
 </script>
