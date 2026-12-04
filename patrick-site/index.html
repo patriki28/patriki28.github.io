@@ -388,6 +388,60 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .clasp{fill:#9a9a9a;stroke:#000;stroke-width:1.5}
 @media(max-width:860px){.lanyard{order:-1;justify-self:center;max-width:380px;margin-top:84px}}
 @media(pointer:coarse){.lanyard.phys .badge{touch-action:pan-y}}
+
+/* COLOUR + ICONS: one teal accent, plus a few tints used only to tell things apart */
+:root{--teal:light-dark(#0f7a70,#4cc2b3);--blue:light-dark(#2f62c9,#7fa8f0);--amber:light-dark(#a8660b,#e8b25a);--green:light-dark(#2d7f4f,#6fcb94);--violet:light-dark(#6a4bc4,#ab98f2);--coral:light-dark(#b8472c,#f0927b)}
+.hero{--teal:#4cc2b3;--blue:#7fa8f0;--amber:#e8b25a;--green:#6fcb94;--violet:#ab98f2;--coral:#f0927b}
+.hero .board{--teal:light-dark(#0f7a70,#4cc2b3);--blue:light-dark(#2f62c9,#7fa8f0);--amber:light-dark(#a8660b,#e8b25a);--green:light-dark(#2d7f4f,#6fcb94);--coral:light-dark(#b8472c,#f0927b)}
+.c-teal{--c:var(--teal)}.c-blue{--c:var(--blue)}.c-amber{--c:var(--amber)}.c-green{--c:var(--green)}.c-violet{--c:var(--violet)}.c-coral{--c:var(--coral)}
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.hi{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:.55em;margin-right:.45em;color:var(--c,var(--teal));background:color-mix(in srgb,var(--c,var(--teal)) 15%,transparent);vertical-align:middle}
+.hi .ic{width:1.1em;height:1.1em}
+.head h2 .hi{font-size:.55em;vertical-align:.35em}
+.facts{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px}
+.facts li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);color:var(--mintInk);font-size:15px;line-height:1.3}
+.facts li .ic{color:var(--c);width:22px;height:22px}
+.facts b{color:var(--c);font-weight:700}
+@media(max-width:560px){.facts{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--teal)!important;color:#0d1f1d!important;border-color:var(--teal)!important}
+.profiles a{text-decoration-color:var(--teal)}
+.ph b{display:inline-flex;align-items:center;gap:7px}.ph b .ic{color:var(--teal)}
+.board .panel:nth-child(2) .ph b .ic{color:var(--blue)}.board .panel:nth-child(3) .ph b .ic{color:var(--amber)}
+.t-urgent{background:color-mix(in srgb,var(--coral) 18%,transparent)!important;color:var(--coral)!important;border-color:color-mix(in srgb,var(--coral) 45%,transparent)!important}
+.t-client{background:color-mix(in srgb,var(--blue) 15%,transparent)!important;color:var(--blue)!important;border-color:color-mix(in srgb,var(--blue) 40%,transparent)!important}
+.t-done{background:color-mix(in srgb,var(--green) 15%,transparent)!important;color:var(--green)!important;border-color:color-mix(in srgb,var(--green) 40%,transparent)!important}
+.s1{background:color-mix(in srgb,var(--green) 18%,transparent)!important;color:var(--green)!important;border-color:color-mix(in srgb,var(--green) 45%,transparent)!important}
+.s2{background:color-mix(in srgb,var(--amber) 18%,transparent)!important;color:var(--amber)!important;border-color:color-mix(in srgb,var(--amber) 45%,transparent)!important}
+.cal .on{border-left:4px solid var(--teal)!important}
+.svc:nth-child(1){--c:var(--teal)}.svc:nth-child(2){--c:var(--blue)}.svc:nth-child(3){--c:var(--violet)}.svc:nth-child(4){--c:var(--amber)}.svc:nth-child(5){--c:var(--green)}.svc:nth-child(6){--c:var(--coral)}
+.svc svg{color:var(--c)!important}
+.svc svg rect:first-child{fill:color-mix(in srgb,var(--c) 15%,transparent);stroke:color-mix(in srgb,var(--c) 45%,transparent)}
+.svc ul,.job ul{list-style:none;padding-left:0}
+.svc li,.job li{position:relative;padding-left:26px}
+.svc li::before,.job li::before{content:"";position:absolute;left:0;top:.2em;width:17px;height:17px;background:var(--c,var(--teal));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.5 2.5L16 9.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.5l2.5 2.5L16 9.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.tg:nth-child(1){--c:var(--blue)}.tg:nth-child(2){--c:var(--amber)}.tg:nth-child(3){--c:var(--violet)}.tg:nth-child(4){--c:var(--teal)}
+.tg{border-top:4px solid var(--c)!important}
+.tg h3{display:flex;align-items:center}
+.tg .chip.k{border-color:var(--c)!important;color:var(--c)!important;background:color-mix(in srgb,var(--c) 12%,transparent)!important}
+.speed{--teal:#4cc2b3;--green:#6fcb94}
+.ai{--violet:light-dark(#ab98f2,#6a4bc4)}
+.speed .big strong{color:var(--teal)}
+.speed .big:nth-child(2) strong{color:var(--green)}
+.ai b{display:inline-flex;align-items:center}
+.job{border-left-color:var(--amber)!important}
+.job .when,.ec .when{color:var(--amber)}
+.jstats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.jstats span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.ec{position:relative;padding-left:64px!important}
+.ec>.hi{position:absolute;left:16px;top:18px;font-size:16px}
+.ec .chip.k{border-color:var(--amber)!important;color:var(--amber)!important;background:color-mix(in srgb,var(--amber) 12%,transparent)!important}
+.step .dot{background:color-mix(in srgb,var(--violet) 16%,transparent)!important;color:var(--violet)!important;border-color:var(--violet)!important}
+.faq summary::marker{color:var(--green)}
+.faq details[open]{border-color:color-mix(in srgb,var(--green) 55%,transparent)!important}
+.crow{border-left:4px solid var(--c)!important}
+.crow>span:first-child{display:inline-flex;align-items:center;gap:8px}
+.crow>span:first-child .ic{color:var(--c)}
+.copy{border-color:var(--teal)!important;color:var(--teal)!important}
 /* LIGHT / DARK SWITCH */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .theming,.theming *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
@@ -425,9 +479,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     <div class="top">
       <div class="pitch">
         <h1>Real estate virtual assistant for agents, brokerages and property teams</h1>
-        <p class="lede">I'm Patrick, a Real Estate Virtual Assistant from the Philippines. Since February 2026 I've logged 1,450+ hours supporting a US real estate listing company: keeping property listings accurate, clearing support tickets and shared inboxes, and handling CRM data entry and invoicing, so your team can focus on clients and closings.</p>
+        <p class="lede">I'm Patrick from the Philippines. I keep your listings, inbox, tickets and CRM in order, so your team can focus on clients and closings.</p>
+        <ul class="facts" aria-label="Quick facts">
+          <li class="c-teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>1,450+ hours</b> in US real estate</span></li>
+          <li class="c-blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9"/></svg><span><b>60+ WPM</b>, 100% accurate</span></li>
+          <li class="c-violet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-4 3v-3H4z"/></svg><span><b>Non-voice</b>: email and chat</span></li>
+          <li class="c-green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><b>Available now</b>, your time zone</span></li>
+        </ul>
         <div class="cta">
-          <a class="btn" href="#contact">Work with me</a>
+          <a class="btn" href="#contact"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>Work with me</a>
         </div>
         <div class="profiles">
           <span>Find me on</span>
@@ -459,15 +519,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 
     <div class="board" aria-label="Illustration of a typical day of VA work">
       <section class="panel">
-        <div class="ph"><b>Inbox, sorted</b><span>Labels and follow-ups</span></div>
+        <div class="ph"><b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg>Inbox, sorted</b><span>Labels and follow-ups</span></div>
         <div class="mail" id="mail"></div>
       </section>
       <section class="panel">
-        <div class="ph"><b>Calendar, booked</b><span>Client's time zone</span></div>
+        <div class="ph"><b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar, booked</b><span>Client's time zone</span></div>
         <div class="cal" id="cal"></div>
       </section>
       <section class="panel">
-        <div class="ph"><b>Tracker, up to date</b><span>CRM / Google Sheets</span></div>
+        <div class="ph"><b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>Tracker, up to date</b><span>CRM / Google Sheets</span></div>
         <div class="scroll">
           <table class="trk">
             <thead><tr><th>Record</th><th>Next step</th><th>Status</th></tr></thead>
@@ -483,8 +543,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <section class="band" id="services">
   <div class="wrap">
     <div class="head">
-      <h2>How I can help</h2>
-      <p>Behind-the-scenes support for real estate agents, brokerages, property managers and listing platforms, all handled in writing, remotely, and to your SOPs.</p>
+      <h2><span class="hi c-teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-5h4v5"/></svg></span>How I can help</h2>
+      <p>Behind-the-scenes support for agents, brokerages and listing platforms, done in writing and to your SOPs.</p>
     </div>
     <div class="services" id="svcs"></div>
   </div>
@@ -493,18 +553,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <section class="band tools" id="toolkit">
   <div class="wrap">
     <div class="head">
-      <h2>My toolkit</h2>
-      <p>With a background in Information Technology, I learn new platforms quickly and keep systems tidy for the whole team.</p>
+      <h2><span class="hi c-blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>My toolkit</h2>
+      <p>IT graduate: I pick up new platforms fast.</p>
     </div>
     <div class="tgrid" id="tgrid"></div>
     <div class="speed">
       <div class="big"><strong>60+</strong><span>WPM typing speed</span></div>
       <div class="big"><strong>100%</strong><span>accuracy, 0 typos</span></div>
-      <p>Typing speed test, December 2026. Fast, accurate typing means quicker replies, cleaner data entry and fewer corrections.</p>
+      <p>Typing test, December 2026: quicker replies and cleaner data entry.</p>
     </div>
     <div class="ai">
-      <b>AI-savvy</b>
-      <p>I use ChatGPT, Claude and Gemini every day to draft emails, summarise long threads and documents, translate messages, and speed up research, then check every result for accuracy before it reaches you.</p>
+      <b><span class="hi c-violet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span>AI-savvy</b>
+      <p>ChatGPT, Claude and Gemini help me draft, summarise and research faster. I check every result before it reaches you.</p>
     </div>
   </div>
 </section>
@@ -512,38 +572,39 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <section class="band" id="experience">
   <div class="wrap">
     <div class="head">
-      <h2>Experience &amp; education</h2>
-      <p>Hands-on remote admin and operations work, backed by a Bachelor's degree in Information Technology.</p>
+      <h2><span class="hi c-amber"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg></span>Experience &amp; education</h2>
+      <p>Remote real estate admin, backed by a BS in Information Technology.</p>
     </div>
     <div class="exp">
       <article class="job">
         <div class="when">Feb 2026 to present</div>
         <h3>Administrative Assistant</h3>
-        <div class="org">US real estate listing company (multiple property marketplaces), remote via Upwork. Up to 30 hrs/week, 1,450+ hours</div>
+        <div class="org">US real estate listing company (multiple property marketplaces)</div>
+        <div class="jstats"><span class="c-teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1,450+ hours</span><span class="c-blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Up to 30 hrs/week</span><span class="c-green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Remote via Upwork</span></div>
         <ul>
-          <li>Manage daily support tickets across two queues, triaging and routing each request to the right team member.</li>
-          <li>Create and update property listings, property tours and sales orders, and process listing deactivations.</li>
-          <li>Troubleshoot property ads that are not displaying and recreate listings when needed.</li>
-          <li>Monitor shared inboxes and respond in writing to client and closing-related inquiries.</li>
-          <li>Process invoices and fee payments, and manage domain renewals.</li>
-          <li>Clear backlogs and handle link harvesting and data entry.</li>
-          <li>Retained on a long-term contract with the same client since February 2026.</li>
+          <li>Triage and route support tickets across two queues</li>
+          <li>Create and update listings, property tours and sales orders</li>
+          <li>Fix property ads that don't display, and recreate listings</li>
+          <li>Answer client and closing-related inquiries in writing</li>
+          <li>Process invoices, fee payments and domain renewals</li>
+          <li>Clear backlogs, link harvesting and data entry</li>
+          <li>Long-term contract with the same client since Feb 2026</li>
         </ul>
       </article>
       <div class="edu">
         <div class="ec">
-          <div class="when">2021 to 2025</div>
+          <span class="hi c-amber"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><div class="when">2021 to 2025</div>
           <h3>BS Information Technology</h3>
           <p>University of Pangasinan (PHINMA)</p>
           <div class="badges"><span class="chip k">HK Scholar</span><span class="chip k">Guanzon Scholar</span></div>
         </div>
         <div class="ec">
-          <div class="when">2019 to 2021</div>
+          <span class="hi c-blue"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/></svg></span><div class="when">2019 to 2021</div>
           <h3>Senior High School, STEM strand</h3>
           <p>University of Pangasinan</p>
         </div>
         <div class="ec">
-          <div class="when">Languages</div>
+          <span class="hi c-green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div class="when">Languages</div>
           <h3>English and Filipino</h3>
           <p>English (professional working), Filipino (native).</p>
         </div>
@@ -555,7 +616,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <section class="band tools" id="process">
   <div class="wrap">
     <div class="head">
-      <h2>How we'd work together</h2>
+      <h2><span class="hi c-violet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.8"/></svg></span>How we'd work together</h2>
       <p>A simple start so you can hand things off with confidence from the first week.</p>
     </div>
     <div class="steps" id="steps"></div>
@@ -565,7 +626,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <section class="band" id="faq">
   <div class="wrap">
     <div class="head">
-      <h2>Frequently asked questions</h2>
+      <h2><span class="hi c-green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.4M12 17h.01"/></svg></span>Frequently asked questions</h2>
       <p>Quick answers for clients deciding whether I'm the right fit.</p>
     </div>
     <div class="faq">
@@ -586,15 +647,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   <div class="wrap cgrid">
     <div>
       <h2>Let's get your admin off your plate</h2>
-      <p class="lede" style="margin-top:14px">Tell me what's taking up your time. I'm available to start immediately for part-time, full-time or contract roles, working in your time zone.</p>
+      <p class="lede" style="margin-top:14px">Available now for part-time, full-time or contract work, in your time zone.</p>
     </div>
     <div class="clist">
-      <div class="crow"><span>Email</span><a href="mailto:diestapatrick1@gmail.com">diestapatrick1@gmail.com</a><button class="copy" data-copy="diestapatrick1@gmail.com" id="copyEmail">Copy</button></div>
-      <div class="crow"><span>Phone</span><strong>0991 551 5829</strong><button class="copy" data-copy="+639915515829" id="copyPhone">Copy</button></div>
-      <div class="crow"><span>Upwork</span><a href="https://www.upwork.com/freelancers/~0113c6315935a06687">Patrick Diesta on Upwork</a><span></span></div>
-      <div class="crow"><span>OnlineJobs.ph</span><a href="https://www.onlinejobs.ph/jobseekers/info/5036775">Patrick Diesta on OnlineJobs.ph</a><span></span></div>
-      <div class="crow"><span>LinkedIn</span><a href="https://www.linkedin.com/in/patrick-diesta-2a25053b1/">linkedin.com/in/patrick-diesta</a><span></span></div>
-      <div class="crow"><span>Based in</span><strong>Manaoag, Pangasinan, Philippines</strong><span></span></div>
+      <div class="crow c-teal"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</span><a href="mailto:diestapatrick1@gmail.com">diestapatrick1@gmail.com</a><button class="copy" data-copy="diestapatrick1@gmail.com" id="copyEmail">Copy</button></div>
+      <div class="crow c-blue"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Phone</span><strong>0991 551 5829</strong><button class="copy" data-copy="+639915515829" id="copyPhone">Copy</button></div>
+      <div class="crow c-green"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/></svg>Upwork</span><a href="https://www.upwork.com/freelancers/~0113c6315935a06687">Patrick Diesta on Upwork</a><span></span></div>
+      <div class="crow c-amber"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>OnlineJobs.ph</span><a href="https://www.onlinejobs.ph/jobseekers/info/5036775">Patrick Diesta on OnlineJobs.ph</a><span></span></div>
+      <div class="crow c-violet"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>LinkedIn</span><a href="https://www.linkedin.com/in/patrick-diesta-2a25053b1/">linkedin.com/in/patrick-diesta</a><span></span></div>
+      <div class="crow c-coral"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Based in</span><strong>Manaoag, Pangasinan, Philippines</strong><span></span></div>
     </div>
   </div>
 </section>
@@ -628,14 +689,15 @@ const svcs=[
   ["Invoicing & admin",'<path d="M14 10h9l5 5v15H14z"/><path d="M23 10v5h5M17 20h8M17 24h8"/>',"The paperwork side handled: invoices, fee payments and renewals, done on time.",["Invoice processing","Fee payments","Domain renewals"]],
   ["Research & reports",'<circle cx="18" cy="18" r="6"/><path d="M22.5 22.5L29 29"/>',"Online research, link harvesting and tidy summaries your team can act on.",["Property and market research","Link harvesting","Summaries and reports"]]
 ];
-document.getElementById('svcs').innerHTML=svcs.map(s=>`<article class="svc">${icon(s[1])}<h3>${s[0]}</h3><p>${s[2]}</p><ul>${s[3].map(i=>`<li>${i}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('svcs').innerHTML=svcs.map(s=>`<article class="svc">${icon(s[1])}<h3>${s[0]}</h3><ul>${s[3].map(i=>`<li>${i}</li>`).join('')}</ul></article>`).join('');
 const tg=[
   ["Admin & office",["Google Workspace","Gmail","Google Calendar","Google Docs","Google Drive","Microsoft Excel","Microsoft Word","ClickUp","Calendly"],["Google Workspace","ClickUp"]],
   ["CRM & data",["Zoho CRM","Google Sheets","Excel","Ticketing systems","Data entry","Backlog cleanup"],["Zoho CRM"]],
   ["Communication",["Email support","Chat support","Written English","Calendly scheduling"],["Chat support"]],
   ["AI & tech",["ChatGPT","Claude","Gemini","BS IT background","Fast learner on new tools"],["ChatGPT","Claude","Gemini"]]
 ];
-document.getElementById('tgrid').innerHTML=tg.map(g=>`<div class="tg"><h3>${g[0]}</h3><div class="chips">${g[1].map(c=>`<span class="chip${g[2].includes(c)?' k':''}">${c}</span>`).join('')}</div></div>`).join('');
+const tgi=["<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>","<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"6\" rx=\"7\" ry=\"3\"/><path d=\"M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3\"/></svg>","<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H10l-4 3v-3H4z\"/></svg>","<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z\"/></svg>"];
+document.getElementById('tgrid').innerHTML=tg.map((g,n)=>`<div class="tg"><h3><span class="hi">${tgi[n]}</span>${g[0]}</h3><div class="chips">${g[1].map(c=>`<span class="chip${g[2].includes(c)?' k':''}">${c}</span>`).join('')}</div></div>`).join('');
 const steps=[
   ["Quick chat","We go over your tasks, tools and priorities by chat or email."],
   ["Access & SOPs","You share the tools and any SOPs. I document the process as I learn it."],
