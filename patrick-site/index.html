@@ -351,7 +351,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .35s ease,content-visibility .35s allow-discrete}
 .faq details[open]::details-content{block-size:auto}
 }
+
+/* LIGHT / DARK SWITCH */
+.links{align-items:center}
+.mode{position:relative;width:54px;height:30px;margin-left:8px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--mintInk) 55%,transparent);background:transparent;cursor:pointer;padding:0;flex:none}
+.mode .knob{position:absolute;top:2.5px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mintInk);color:var(--mint);display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.mode svg{width:14px;height:14px;grid-area:1/1;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,transform .35s}
+.mode .moon{fill:currentColor;stroke:none}
+.mode .moon,.is-dark .mode .sun{opacity:0;transform:rotate(-90deg) scale(.5)}
+.is-dark .mode .moon{opacity:1;transform:none}
+.is-dark .mode .knob{transform:translateX(24px)}
+.mode:hover{border-color:var(--mintInk)}
+.mode:focus-visible{outline:3px solid var(--mintInk);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.mode .knob,.mode svg{transition:none}}
 </style>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <nav>
@@ -363,6 +377,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       <a href="#experience">Experience</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
+      <button class="mode" id="mode" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></span></button>
     </div>
   </div>
 </nav>
@@ -614,6 +629,16 @@ if(!calm){
     obs.observe(big);
   }
 }
+}
+</script>
+<script>
+{
+const root=document.documentElement, btn=document.getElementById('mode'), mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const paint=()=>{const d=isDark();root.classList.toggle('is-dark',d);const l=d?'Switch to light mode':'Switch to dark mode';btn.setAttribute('aria-label',l);btn.title=l;btn.setAttribute('aria-pressed',String(d));};
+btn.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}paint();});
+mq.addEventListener('change',paint);
+paint();
 }
 </script>
 </body>
