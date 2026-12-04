@@ -442,6 +442,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .crow>span:first-child{display:inline-flex;align-items:center;gap:8px}
 .crow>span:first-child .ic{color:var(--c)}
 .copy{border-color:var(--teal)!important;color:var(--teal)!important}
+
+/* FEWER COLOURS: teal is the only accent; green/amber kept just for status in the sample panels */
+:root{--blue:var(--teal);--amber:var(--teal);--violet:var(--teal);--green:var(--teal);--coral:var(--teal)}
+.hero,.speed{--blue:#4cc2b3;--amber:#4cc2b3;--violet:#4cc2b3;--green:#4cc2b3;--coral:#4cc2b3}
+.ai{--violet:light-dark(#4cc2b3,#0f7a70)}
+.hero .board{--blue:var(--teal);--green:light-dark(#2d7f4f,#6fcb94);--amber:light-dark(#a8660b,#e8b25a);--coral:light-dark(#a8660b,#e8b25a)}
+.board .panel .ph b .ic{color:var(--teal)!important}
+.t-client{background:var(--soft)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.tg{border-top-width:3px!important}
 /* LIGHT / DARK SWITCH */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .theming,.theming *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
