@@ -353,6 +353,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 }
 
 /* LIGHT / DARK SWITCH */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.theming,.theming *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
 .links{align-items:center}
 .mode{position:relative;width:54px;height:30px;margin-left:8px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--mintInk) 55%,transparent);background:transparent;cursor:pointer;padding:0;flex:none}
 .mode .knob{position:absolute;top:2.5px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mintInk);color:var(--mint);display:grid;place-items:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
@@ -636,7 +638,17 @@ if(!calm){
 const root=document.documentElement, btn=document.getElementById('mode'), mq=matchMedia('(prefers-color-scheme: dark)');
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
 const paint=()=>{const d=isDark();root.classList.toggle('is-dark',d);const l=d?'Switch to light mode':'Switch to dark mode';btn.setAttribute('aria-label',l);btn.title=l;btn.setAttribute('aria-pressed',String(d));};
-btn.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}paint();});
+btn.addEventListener('click',()=>{
+  const t=isDark()?'light':'dark';
+  const apply=()=>{root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}paint();};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){apply();return;}
+  if(!document.startViewTransition){root.classList.add('theming');apply();setTimeout(()=>root.classList.remove('theming'),500);return;}
+  const r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  const end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(apply).ready.then(()=>{
+    root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'});
+  }).catch(()=>{});
+});
 mq.addEventListener('change',paint);
 paint();
 }
